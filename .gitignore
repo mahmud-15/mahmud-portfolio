@@ -1,0 +1,25 @@
+# dependencies
+node_modules
+.pnpm-store
+
+# build outputs
+.next
+dist
+.turbo
+
+# env files
+.env
+.env.local
+.env.*.local
+
+# sanity
+.sanity
+
+# OS
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode
+.idea
+*.swp
