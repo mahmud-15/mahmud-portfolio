@@ -1,30 +1,32 @@
-import { sanityClient } from '@/lib/sanity/client'
-import { homePageQuery } from '@/lib/sanity/queries'
+import { getContent } from '@/lib/content'
+import Hero           from '@/components/sections/Hero'
+import About          from '@/components/sections/About'
+import Services       from '@/components/sections/Services'
+import Experience     from '@/components/sections/Experience'
+import CaseStudies    from '@/components/sections/CaseStudies'
+import Testimonials   from '@/components/sections/Testimonials'
+import Skills         from '@/components/sections/Skills'
+import BlogPreview    from '@/components/sections/BlogPreview'
+import Newsletter     from '@/components/sections/Newsletter'
+import ContactSection from '@/components/sections/ContactSection'
 
-export const revalidate = 60
+// Re-read content on every request so admin edits show immediately
+export const dynamic = 'force-dynamic'
 
-export default async function HomePage() {
-  const page = await sanityClient.fetch(homePageQuery)
-
+export default function HomePage() {
+  const c = getContent()
   return (
     <main>
-      {/* Hero section — replace with real Hero component */}
-      <section className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
-        <h1 className="text-5xl font-bold tracking-tight text-gray-900">
-          {page?.hero?.headline ?? 'Welcome'}
-        </h1>
-        {page?.hero?.subheadline && (
-          <p className="mt-4 max-w-2xl text-xl text-gray-600">{page.hero.subheadline}</p>
-        )}
-        {page?.hero?.ctaText && (
-          <a
-            href={page.hero.ctaLink ?? '#'}
-            className="mt-8 inline-block rounded-lg bg-brand-600 px-8 py-3 text-white transition hover:bg-brand-500"
-          >
-            {page.hero.ctaText}
-          </a>
-        )}
-      </section>
+      <Hero         data={c.hero}         site={c.site}   socialLinks={c.socialLinks} />
+      <About        data={c.about}        stats={c.stats} />
+      <Services     data={c.services} />
+      <Experience   data={c.experience} />
+      <CaseStudies  data={c.caseStudies} />
+      <Testimonials data={c.testimonials} />
+      <Skills       data={c.skills} />
+      <BlogPreview  data={c.blog} />
+      <Newsletter />
+      <ContactSection data={c.site} />
     </main>
   )
 }

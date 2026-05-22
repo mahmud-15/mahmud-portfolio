@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { writeClient } from '@/lib/sanity/client'
+import { readSheet, appendRow, isSheetsConfigured } from '@/lib/sheets'
 
 export async function POST(request: Request) {
   const { email, source } = await request.json()
@@ -8,22 +8,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Email required' }, { status: 400 })
   }
 
-  const existing = await writeClient.fetch(
-    `*[_type == "newsletterSubscriber" && email == $email][0]._id`,
-    { email }
-  )
+  if (isSheetsConfigured()) {
+    // Check for duplicate
+    const rows = await readSheet('newsletter_subscribers')
+    const existing = rows.slice(1).some((row) => row[0] === email)
+    if (existing) {
+      return NextResponse.json({ success: true, alreadySubscribed: true })
+    }
 
-  if (existing) {
-    return NextResponse.json({ success: true, alreadySubscribed: true })
+    // Append new subscriber
+    await appendRow('newsletter_subscribers', [
+      email,
+      source ?? 'website',
+      new Date().toISOString(),
+    ])
   }
-
-  await writeClient.create({
-    _type: 'newsletterSubscriber',
-    email,
-    source: source ?? 'website',
-    subscribedAt: new Date().toISOString(),
-    unsubscribed: false,
-  })
 
   return NextResponse.json({ success: true })
 }

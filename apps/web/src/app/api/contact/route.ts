@@ -1,8 +1,5 @@
 import { NextResponse } from 'next/server'
-import { writeClient } from '@/lib/sanity/client'
-import { Resend } from 'resend'
-
-const resend = new Resend(process.env.RESEND_API_KEY)
+import { appendRow, isSheetsConfigured } from '@/lib/sheets'
 
 export async function POST(request: Request) {
   const body = await request.json()
@@ -12,27 +9,33 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
   }
 
-  // Save to Sanity
-  await writeClient.create({
-    _type: 'formSubmission',
+  const row = [
+    new Date().toISOString(),
     name,
     email,
-    subject,
+    subject ?? '',
+    projectType ?? '',
+    budget ?? '',
     message,
-    projectType,
-    budget,
-    status: 'new',
-    submittedAt: new Date().toISOString(),
-  })
+    'new',
+  ]
 
-  // Send email notification
-  await resend.emails.send({
-    from: process.env.RESEND_FROM_EMAIL!,
-    to: process.env.RESEND_TO_EMAIL!,
-    replyTo: email,
-    subject: `New contact: ${subject ?? 'Portfolio inquiry'} from ${name}`,
-    text: `Name: ${name}\nEmail: ${email}\nProject Type: ${projectType ?? 'N/A'}\nBudget: ${budget ?? 'N/A'}\n\n${message}`,
-  })
+  if (isSheetsConfigured()) {
+    await appendRow('form_submissions', row)
+  }
+
+  // Optional: send email via Resend if configured
+  if (process.env.RESEND_API_KEY) {
+    const { Resend } = await import('resend')
+    const resend = new Resend(process.env.RESEND_API_KEY)
+    await resend.emails.send({
+      from: process.env.RESEND_FROM_EMAIL!,
+      to: process.env.RESEND_TO_EMAIL!,
+      replyTo: email,
+      subject: `New contact from ${name}: ${subject ?? 'Portfolio inquiry'}`,
+      text: `Name: ${name}\nEmail: ${email}\nType: ${projectType}\nBudget: ${budget}\n\n${message}`,
+    })
+  }
 
   return NextResponse.json({ success: true })
 }
