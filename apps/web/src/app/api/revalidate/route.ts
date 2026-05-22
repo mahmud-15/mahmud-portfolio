@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     siteSettings: ['/'],
   }
 
-  const paths = (type && pathMap[type]) ?? ['/']
+  const paths: string[] = (type ? pathMap[type] : null) ?? ['/']
   paths.forEach((path) => revalidatePath(path))
 
   return NextResponse.json({ revalidated: true, paths })

@@ -1,9 +1,9 @@
 [build]
-  command = "pnpm build"
+  command = "export PATH=$HOME/.npm-global/bin:$PATH && which pnpm || npm install -g pnpm --prefix ~/.npm-global && pnpm install --no-frozen-lockfile && pnpm build"
   publish = ".next"
 
 [build.environment]
-  NODE_VERSION    = "20"
+  NODE_VERSION            = "20"
   NEXT_TELEMETRY_DISABLED = "1"
 
 [[plugins]]
