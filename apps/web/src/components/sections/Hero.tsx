@@ -67,7 +67,7 @@ export default function Hero({ data, site, socialLinks }: Props) {
                 {data.ctaPrimary}
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
               </button>
-              <button onClick={() => scrollTo('work')} className="btn-white text-base">
+              <button onClick={() => scrollTo('services')} className="btn-white text-base">
                 {data.ctaSecondary}
               </button>
             </div>

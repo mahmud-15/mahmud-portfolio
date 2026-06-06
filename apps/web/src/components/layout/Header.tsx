@@ -8,7 +8,6 @@ const navLinks = [
   { label: 'About',      id: 'about' },
   { label: 'Services',   id: 'services' },
   { label: 'Experience', id: 'experience' },
-  { label: 'Work',       id: 'work' },
   { label: 'Blog',       id: 'blog' },
   { label: 'Contact',    id: 'contact' },
 ]

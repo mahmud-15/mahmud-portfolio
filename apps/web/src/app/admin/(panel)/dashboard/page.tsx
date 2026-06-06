@@ -3,17 +3,17 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 
 interface Counts {
-  caseStudies: number; blog: number; testimonials: number
-  services: number; experience: number; skills: number
+  blog: number; testimonials: number
+  services: number; experience: number
 }
 
 const LIVE_URL = 'https://mahmud-portfolio-2026.netlify.app'
 
 const quickLinks = [
   { label: 'Edit Hero',       href: '/admin/hero',         icon: '🏠', color: 'bg-blue-600' },
-  { label: 'New Case Study',  href: '/admin/case-studies', icon: '📂', color: 'bg-indigo-600' },
   { label: 'New Blog Post',   href: '/admin/blog',         icon: '✍️', color: 'bg-purple-600' },
   { label: 'Add Testimonial', href: '/admin/testimonials', icon: '💬', color: 'bg-green-600' },
+  { label: 'Edit Services',   href: '/admin/services',     icon: '🎯', color: 'bg-indigo-600' },
 ]
 
 const sections = [
@@ -21,9 +21,7 @@ const sections = [
   { label: 'About',         href: '/admin/about',         icon: '🧑', desc: 'Bio, photo, quick facts' },
   { label: 'Services',      href: '/admin/services',      icon: '🎯', desc: 'What you offer' },
   { label: 'Experience',    href: '/admin/experience',    icon: '💼', desc: 'Career timeline' },
-  { label: 'Case Studies',  href: '/admin/case-studies',  icon: '📂', desc: 'Portfolio & proof of work' },
   { label: 'Testimonials',  href: '/admin/testimonials',  icon: '💬', desc: 'Client reviews' },
-  { label: 'Skills',        href: '/admin/skills',        icon: '⚡', desc: 'Expertise & tools' },
   { label: 'Blog Posts',    href: '/admin/blog',          icon: '✍️', desc: 'Articles & insights' },
   { label: 'Site Settings', href: '/admin/site-settings', icon: '⚙️', desc: 'Social links, availability' },
 ]
@@ -38,12 +36,10 @@ export default function Dashboard() {
       .then((r) => r.json())
       .then((data) => {
         setCounts({
-          caseStudies:  Array.isArray(data.caseStudies)  ? data.caseStudies.length  : 0,
           blog:         Array.isArray(data.blog)         ? data.blog.length         : 0,
           testimonials: Array.isArray(data.testimonials) ? data.testimonials.length : 0,
           services:     Array.isArray(data.services)     ? data.services.length     : 0,
           experience:   Array.isArray(data.experience)   ? data.experience.length   : 0,
-          skills:       Array.isArray(data.skills)       ? data.skills.reduce((acc: number, g: any) => acc + (g.items?.length ?? 0), 0) : 0,
         })
         setSite(data.site)
         setLoading(false)
@@ -52,12 +48,10 @@ export default function Dashboard() {
   }, [])
 
   const statCards = counts ? [
-    { label: 'Case Studies',  value: counts.caseStudies,  icon: '📂', href: '/admin/case-studies' },
     { label: 'Blog Posts',    value: counts.blog,          icon: '✍️', href: '/admin/blog' },
     { label: 'Testimonials',  value: counts.testimonials,  icon: '💬', href: '/admin/testimonials' },
     { label: 'Services',      value: counts.services,      icon: '🎯', href: '/admin/services' },
     { label: 'Experience',    value: counts.experience,    icon: '💼', href: '/admin/experience' },
-    { label: 'Skills',        value: counts.skills,        icon: '⚡', href: '/admin/skills' },
   ] : []
 
   const availColor = site?.availability === 'open'
@@ -94,7 +88,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
         {loading
           ? Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="animate-pulse rounded-xl border border-white/10 bg-white/5 p-5 h-24" />
