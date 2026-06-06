@@ -11,6 +11,7 @@ interface Counts {
 }
 
 const SITE_URL = 'http://localhost:3000'
+const LIVE_URL = 'https://mahmud-portfolio-2026.netlify.app'
 
 const quickLinks = [
   { label: 'Edit Hero',       href: '/hero',         icon: '🏠', color: 'bg-blue-600',   preview: `${SITE_URL}/#home` },
@@ -94,7 +95,16 @@ export default function Dashboard() {
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
-            Preview Website
+            Local Preview
+          </a>
+          <a
+            href={LIVE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-2 text-sm text-green-400 hover:bg-green-500/20 transition"
+          >
+            <span className="h-2 w-2 animate-pulse rounded-full bg-green-400" />
+            Live Site
           </a>
 
         </div>

@@ -50,11 +50,16 @@ export default function Layout({ onLogout }: { onLogout: () => void }) {
           })}
         </nav>
 
-        <div className="border-t border-white/10 p-4 space-y-2">
+        <div className="border-t border-white/10 p-4 space-y-1.5">
           <a href="http://localhost:3000" target="_blank" rel="noreferrer"
             className="flex items-center gap-2 w-full rounded-lg px-3 py-2 text-xs text-gray-500 hover:text-blue-400 hover:bg-white/5 transition">
             <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-            Preview Website
+            Local Preview
+          </a>
+          <a href="https://mahmud-portfolio-2026.netlify.app" target="_blank" rel="noreferrer"
+            className="flex items-center gap-2 w-full rounded-lg px-3 py-2 text-xs text-gray-500 hover:text-green-400 hover:bg-white/5 transition">
+            <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
+            Live Site
           </a>
           <button onClick={onLogout} className="flex items-center gap-2 w-full rounded-lg px-3 py-2 text-xs text-gray-500 hover:text-white hover:bg-white/5 transition">
             🚪 Sign Out

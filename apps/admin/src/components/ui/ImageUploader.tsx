@@ -103,8 +103,6 @@ export default function ImageUploader({ value, onChange, label = 'Image', hint, 
                 ) : (
                   <p className="mt-1 text-xs text-gray-600">JPG, PNG, WEBP · Max 5MB</p>
                 )}
-
-                <p className="mt-2 text-xs text-gray-600">JPG, PNG, WEBP · Max 5MB</p>
               </>
             )}
           </div>

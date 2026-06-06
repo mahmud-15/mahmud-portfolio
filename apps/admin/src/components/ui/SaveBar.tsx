@@ -1,19 +1,21 @@
-interface Props { saving: boolean; saved: boolean; onSave: () => void; dirty?: boolean }
+interface Props { saving: boolean; saved: boolean; onSave: () => void }
 
-export default function SaveBar({ saving, saved, onSave, dirty = true }: Props) {
+export default function SaveBar({ saving, saved, onSave }: Props) {
   return (
     <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-6 py-4 mb-6">
-      <div className="text-sm text-gray-400">
+      <div className="text-sm">
         {saved ? (
           <span className="flex items-center gap-2 text-green-400">
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
             Saved! Changes are live on the website.
           </span>
-        ) : dirty ? 'You have unsaved changes.' : 'All changes saved.'}
+        ) : (
+          <span className="text-gray-500">Make your changes, then click Save to publish.</span>
+        )}
       </div>
       <button
         onClick={onSave}
-        disabled={saving || !dirty}
+        disabled={saving}
         className="rounded-lg bg-blue-600 px-6 py-2 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:opacity-50"
       >
         {saving ? (

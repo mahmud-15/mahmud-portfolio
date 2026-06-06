@@ -14,8 +14,8 @@
   },
   "socialLinks": {
     "linkedin": "https://www.linkedin.com/in/iam-mahmud/",
-    "facebook": "",
-    "whatsapp": "",
+    "facebook": "https://www.facebook.com/designer.almahmud",
+    "whatsapp": "https://wa.me/8801834944567",
     "twitter": "",
     "fiverr": "",
     "upwork": "",
@@ -372,7 +372,9 @@
     },
     {
       "category": "Sales",
-      "items": []
+      "items": [
+        "Client Engagement"
+      ]
     }
   ],
   "blog": [
