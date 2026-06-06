@@ -67,7 +67,7 @@ export default function Dashboard() {
           <h1 className="text-3xl font-bold">
             Welcome back{site ? `, ${site.name.split(' ')[0]}` : ''} 👋
           </h1>
-          <p className="mt-1 text-gray-400">Here's a live overview of your portfolio content.</p>
+          <p className="mt-1 text-gray-400">Manage your software sales consultant portfolio.</p>
         </div>
         <div className="flex items-center gap-3">
           {site && (

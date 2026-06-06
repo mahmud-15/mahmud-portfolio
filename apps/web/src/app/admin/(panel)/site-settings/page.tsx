@@ -29,7 +29,7 @@ export default function SiteSettingsEditor() {
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Your Name" value={site.name} onChange={setS('name')} />
-          <Field label="Professional Title" value={site.title} onChange={setS('title')} />
+          <Field label="Professional Title" value={site.title} onChange={setS('title')} placeholder="Software Sales Consultant & Revenue Growth Expert" />
           <Field label="Email" value={site.email} onChange={setS('email')} type="email" />
           <Field label="WhatsApp Number" value={site.whatsapp} onChange={setS('whatsapp')} placeholder="+8801XXXXXXXXX" />
           <Field label="Calendly Link" value={site.calendly} onChange={setS('calendly')} />

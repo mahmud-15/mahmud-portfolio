@@ -92,7 +92,7 @@ function ServiceForm({ item, onSave, onCancel, saving }: { item: Service; onSave
       <div className="space-y-5 rounded-xl border border-white/10 bg-white/5 p-6">
         <div className="grid grid-cols-2 gap-5">
           <Field label="Icon (emoji)" value={form.icon} onChange={set('icon')} placeholder="🎯" />
-          <Field label="Title" value={form.title} onChange={set('title')} placeholder="B2B Sales Strategy" />
+          <Field label="Title" value={form.title} onChange={set('title')} placeholder="Software Sales Strategy" />
         </div>
         <Field label="Short Description" value={form.short} onChange={set('short')} multiline rows={2} placeholder="End-to-end sales systems..." />
         <div>

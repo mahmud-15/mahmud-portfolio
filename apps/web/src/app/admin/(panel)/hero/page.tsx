@@ -82,11 +82,11 @@ export default function HeroEditor() {
         <div className="space-y-5 rounded-xl border border-white/10 bg-white/5 p-6">
           <h2 className="text-lg font-semibold text-white">Hero Text</h2>
           <Field label="Headline" value={hero.headline} onChange={setH('headline')} placeholder="Hi, I'm Abdullah" />
-          <Field label="Subheadline" value={hero.subheadline} onChange={setH('subheadline')} placeholder="B2B Sales Expert..." />
-          <Field label="Tagline" value={hero.tagline} onChange={setH('tagline')} multiline rows={3} placeholder="I help SaaS companies..." />
+          <Field label="Subheadline" value={hero.subheadline} onChange={setH('subheadline')} placeholder="Software Sales Consultant..." />
+          <Field label="Tagline" value={hero.tagline} onChange={setH('tagline')} multiline rows={3} placeholder="I help software companies close enterprise deals..." />
           <div className="grid grid-cols-2 gap-4">
             <Field label="Primary CTA Button" value={hero.ctaPrimary} onChange={setH('ctaPrimary')} placeholder="Hire Me" />
-            <Field label="Secondary CTA Button" value={hero.ctaSecondary} onChange={setH('ctaSecondary')} placeholder="View My Work" />
+            <Field label="Secondary CTA Button" value={hero.ctaSecondary} onChange={setH('ctaSecondary')} placeholder="See Services" />
           </div>
         </div>
 

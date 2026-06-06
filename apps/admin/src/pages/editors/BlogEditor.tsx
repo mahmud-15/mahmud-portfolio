@@ -236,7 +236,7 @@ function PostForm({ item, onSave, onCancel, saving }: {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <Select label="Category" value={form.category} onChange={set('category')} options={['Sales Strategy', 'Cold Outreach', 'Leadership', 'B2B Growth', 'Case Study', 'Personal']} />
+            <Select label="Category" value={form.category} onChange={set('category')} options={['Sales Strategy', 'Software Sales', 'SaaS Growth', 'Leadership', 'Revenue Operations', 'Personal']} />
             <Select label="Status" value={form.status} onChange={set('status')} options={['draft', 'published']} />
           </div>
 

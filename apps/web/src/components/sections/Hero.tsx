@@ -62,6 +62,15 @@ export default function Hero({ data, site, socialLinks }: Props) {
 
             <p data-h className="mt-5 max-w-lg text-base leading-relaxed text-slate-400">{data.tagline}</p>
 
+            {/* Tech labels */}
+            <div data-h className="mt-6 flex flex-wrap gap-2">
+              {['SaaS Sales', 'Enterprise Deals', 'Sales Strategy', 'Revenue Growth', 'CRM Optimization'].map(tag => (
+                <span key={tag} className="rounded-full border border-blue-500/20 bg-blue-500/8 px-3 py-1 text-xs font-medium text-blue-300">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
             <div data-h className="mt-10 flex flex-wrap gap-4">
               <button onClick={() => scrollTo('contact')} className="btn-primary text-base">
                 {data.ctaPrimary}
@@ -74,7 +83,7 @@ export default function Hero({ data, site, socialLinks }: Props) {
 
             <div data-h className="mt-10 flex items-center gap-4">
               <span className="text-xs font-medium uppercase tracking-widest text-slate-600">Follow me</span>
-              <div className="h-px flex-1 bg-slate-800" />
+              <div className="h-px w-6 bg-slate-700" />
               {HERO_SOCIALS.map(s => {
                 const href = (socialLinks as any)[s.key] || '#'
                 return (
@@ -109,11 +118,11 @@ export default function Hero({ data, site, socialLinks }: Props) {
               {/* Floating stat cards */}
               <div className="absolute -left-6 top-10 animate-[float_5s_ease-in-out_infinite] rounded-2xl bg-white px-4 py-3 shadow-xl">
                 <p className="text-xl font-black text-slate-900">$10M+</p>
-                <p className="text-xs text-slate-500">Revenue Generated</p>
+                <p className="text-xs text-slate-500">Software Deals Closed</p>
               </div>
               <div className="absolute -right-4 bottom-10 animate-[float_5s_ease-in-out_2s_infinite] rounded-2xl bg-blue-600 px-4 py-3 text-white shadow-xl">
-                <p className="text-xl font-black">200+</p>
-                <p className="text-xs text-blue-200">Happy Clients</p>
+                <p className="text-xl font-black">50+</p>
+                <p className="text-xs text-blue-200">SaaS Companies</p>
               </div>
             </div>
           </div>
