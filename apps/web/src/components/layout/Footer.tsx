@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { getContent } from '@/lib/content'
 
-export default function Footer() {
-  const c    = getContent()
+export default async function Footer() {
+  const c    = await getContent()
   const site = c.site   as any
   const soc  = c.socialLinks as Record<string, string>
   const year = new Date().getFullYear()

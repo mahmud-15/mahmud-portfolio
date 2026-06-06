@@ -1,20 +1,17 @@
-import { readFileSync, writeFileSync } from 'fs'
-import path from 'path'
+import { readContent, writeContent } from './store'
 
-const FILE = path.join(process.cwd(), 'src/data/content.json')
+export type Content = Record<string, any>
 
-export type Content = ReturnType<typeof getContent>
-
-export function getContent() {
-  return JSON.parse(readFileSync(FILE, 'utf-8')) as Record<string, any>
+export async function getContent(): Promise<Record<string, any>> {
+  return readContent()
 }
 
-export function getSection<T>(section: string): T {
-  return getContent()[section] as T
+export async function getSection<T>(section: string): Promise<T> {
+  return (await readContent())[section] as T
 }
 
-export function setSection(section: string, data: unknown): void {
-  const content = getContent()
+export async function setSection(section: string, data: unknown): Promise<void> {
+  const content = await readContent()
   content[section] = data
-  writeFileSync(FILE, JSON.stringify(content, null, 2))
+  await writeContent(content)
 }

@@ -16,8 +16,8 @@ const catColors: Record<string, string> = {
   'Personal':       'bg-pink-100 text-pink-700',
 }
 
-export default function BlogPage() {
-  const posts = (getContent().blog as any[]).filter((p) => p.status === 'published' || !p.status)
+export default async function BlogPage() {
+  const posts = ((await getContent()).blog as any[]).filter((p) => p.status === 'published' || !p.status)
 
   return (
     <main className="pt-20">

@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Google Sheets not configured' }, { status: 503 })
   }
 
-  const content = getContent()
+  const content = await getContent()
   await syncAllSections(content)
 
   return NextResponse.json({ success: true, message: 'All sections synced to Google Sheets' })

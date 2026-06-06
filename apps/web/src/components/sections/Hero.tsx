@@ -49,11 +49,6 @@ export default function Hero({ data, site, socialLinks }: Props) {
 
           {/* Left */}
           <div>
-            <div data-h className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-green-400" />
-              <span className="text-xs font-semibold text-green-400">{site.availabilityMessage}</span>
-            </div>
-
             <h1 data-h className="text-5xl font-black leading-[1.05] text-white sm:text-6xl lg:text-[4.5rem]">
               {data.headline}
             </h1>
@@ -61,15 +56,6 @@ export default function Hero({ data, site, socialLinks }: Props) {
             <p data-h className="mt-4 text-xl font-semibold text-blue-400">{data.subheadline}</p>
 
             <p data-h className="mt-5 max-w-lg text-base leading-relaxed text-slate-400">{data.tagline}</p>
-
-            {/* Tech labels */}
-            <div data-h className="mt-6 flex flex-wrap gap-2">
-              {['SaaS Sales', 'Enterprise Deals', 'Sales Strategy', 'Revenue Growth', 'CRM Optimization'].map(tag => (
-                <span key={tag} className="rounded-full border border-blue-500/20 bg-blue-500/8 px-3 py-1 text-xs font-medium text-blue-300">
-                  {tag}
-                </span>
-              ))}
-            </div>
 
             <div data-h className="mt-10 flex flex-wrap gap-4">
               <button onClick={() => scrollTo('contact')} className="btn-primary text-base">
@@ -116,7 +102,7 @@ export default function Hero({ data, site, socialLinks }: Props) {
               </div>
 
               {/* Floating stat cards */}
-              <div className="absolute -left-6 top-10 animate-[float_5s_ease-in-out_infinite] rounded-2xl bg-white px-4 py-3 shadow-xl">
+              <div className="absolute -left-20 top-10 animate-[float_5s_ease-in-out_infinite] rounded-2xl bg-white px-4 py-3 shadow-xl">
                 <p className="text-xl font-black text-slate-900">$10M+</p>
                 <p className="text-xs text-slate-500">Software Deals Closed</p>
               </div>

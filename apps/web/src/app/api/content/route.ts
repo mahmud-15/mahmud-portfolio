@@ -11,7 +11,7 @@ function authorized(req: NextRequest) {
 // GET /api/content  — full content or ?section=hero
 export async function GET(req: NextRequest) {
   const section = req.nextUrl.searchParams.get('section')
-  const content = getContent()
+  const content = await getContent()
   return NextResponse.json(section ? (content[section] ?? null) : content)
 }
 
@@ -26,10 +26,8 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ error: 'section required' }, { status: 400 })
   }
 
-  // 1. Write to content.json (primary store for the public website)
-  setSection(section, data)
+  await setSection(section, data)
 
-  // 2. Sync to Google Sheets in the background (non-blocking)
   if (isSheetsConfigured()) {
     syncSection(section, data).catch((err) =>
       console.error(`[Sheets] Failed to sync section "${section}":`, err.message)

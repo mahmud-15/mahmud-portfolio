@@ -12,12 +12,9 @@ interface Post {
   coverImage: string; uploadedAt: string
 }
 
-function getPosts(): Post[] {
-  return getContent().blog as Post[]
-}
-
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const post = getPosts().find((p) => p.slug === params.slug)
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const posts = (await getContent()).blog as Post[]
+  const post = posts.find((p) => p.slug === params.slug)
   return { title: post?.title ?? 'Blog Post', description: post?.excerpt }
 }
 
@@ -51,7 +48,6 @@ function renderContent(content: string) {
         </li>
       )
     } else if (trimmed === '') {
-      // Blank line → paragraph break
       acc.push(<div key={i} className="mt-4" />)
     } else {
       acc.push(
@@ -64,7 +60,6 @@ function renderContent(content: string) {
   }, [])
 }
 
-// Handle **bold**, *italic*, `code` inline
 function formatInline(text: string): string {
   return text
     .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-slate-800">$1</strong>')
@@ -72,8 +67,8 @@ function formatInline(text: string): string {
     .replace(/`(.+?)`/g, '<code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm text-blue-700">$1</code>')
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const posts = getPosts()
+export default async function BlogPostPage({ params }: { params: { slug: string } }) {
+  const posts = (await getContent()).blog as Post[]
   const post  = posts.find((p) => p.slug === params.slug)
   if (!post) notFound()
 
@@ -86,14 +81,12 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
   return (
     <main className="pt-20">
-      {/* Draft banner */}
       {isDraft && (
         <div className="bg-yellow-500 px-6 py-2 text-center text-sm font-semibold text-yellow-900">
           ⚠️ Draft — this post is not published. Only visible by direct URL.
         </div>
       )}
 
-      {/* Hero */}
       <section style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)' }} className="py-20 text-white">
         <div className="mx-auto max-w-3xl px-6">
           <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition mb-6">
@@ -117,7 +110,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </div>
       </section>
 
-      {/* Banner image */}
       {post.coverImage && (
         <div className="relative h-72 w-full overflow-hidden sm:h-96">
           <Image src={post.coverImage} alt={post.title} fill className="object-cover" priority />
@@ -125,7 +117,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </div>
       )}
 
-      {/* Article body */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-3xl px-6">
           {contentNodes && contentNodes.length > 0 ? (
@@ -134,7 +125,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             <p className="text-slate-500 italic">No content yet. Edit this post in the admin panel to add content.</p>
           )}
 
-          {/* Tags / back row */}
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-8">
             <span className={`rounded-full px-4 py-1.5 text-sm font-semibold ${catColors[post.category] ?? 'bg-slate-100 text-slate-600'}`}>
               {post.category}
@@ -144,7 +134,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </div>
       </section>
 
-      {/* Related posts */}
       {related.length > 0 && (
         <section className="bg-slate-50 py-20">
           <div className="mx-auto max-w-6xl px-6">
@@ -165,7 +154,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </section>
       )}
 
-      {/* CTA */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-3xl px-6">
           <div className="rounded-3xl bg-gradient-to-br from-slate-900 to-blue-950 p-10 text-center">

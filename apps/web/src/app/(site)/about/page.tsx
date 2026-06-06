@@ -1,14 +1,13 @@
 import type { Metadata } from 'next'
 import { getContent } from '@/lib/content'
 import Experience from '@/components/sections/Experience'
-import Skills     from '@/components/sections/Skills'
 import CTA        from '@/components/sections/CTA'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'About' }
 
-export default function AboutPage() {
-  const c    = getContent()
+export default async function AboutPage() {
+  const c    = await getContent()
   const site = c.site   as any
   const about= c.about  as any
 
@@ -49,7 +48,6 @@ export default function AboutPage() {
       </section>
 
       <Experience data={c.experience as any[]} />
-      <Skills     data={c.skills     as any[]} />
       <CTA />
     </main>
   )

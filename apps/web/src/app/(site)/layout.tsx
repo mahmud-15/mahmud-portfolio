@@ -5,8 +5,8 @@ import CustomCursor from '@/components/ui/CustomCursor'
 import ScrollToTop from '@/components/ui/ScrollToTop'
 import { getContent } from '@/lib/content'
 
-export function generateMetadata(): Metadata {
-  const site = getContent().site as { name: string; tagline: string }
+export async function generateMetadata(): Promise<Metadata> {
+  const site = (await getContent()).site as { name: string; tagline: string }
   return {
     title:       { default: site.name, template: `%s | ${site.name}` },
     description: site.tagline,
@@ -14,8 +14,8 @@ export function generateMetadata(): Metadata {
   }
 }
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  const site = getContent().site as { logoText: string; logoImage: string }
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const site = (await getContent()).site as { logoText: string; logoImage: string }
   return (
     <>
       <CustomCursor />
